@@ -21,6 +21,12 @@ int separacion = 5;
 
 // Lista donde guardo los cuadros.
 ArrayList<HashMap<String, Integer>> quadList = new ArrayList<>();
+PApplet app;
+
+public Matriz(PApplet app) {
+
+    this.app = app;
+}
 
     public void crearNumeros() {
 
