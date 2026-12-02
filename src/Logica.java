@@ -15,6 +15,11 @@ public class Logica {
     public boolean verificarVictoria(int numeroEsperado, int total) {
         return numeroEsperado > total;
     }
+    
+    //cuando el jugador seleccione todos los cuadros, reiniciarLogica lo devuelve a 1 para volver a empezar.
+    public int reiniciarLogica() {
+        return 1;
+    }
 
 
 
