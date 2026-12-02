@@ -24,4 +24,9 @@ public class Matriz {
             n++;
         }
     }
+    // Funcion que revuelve los numeros de la lista.
+public void mezclarNumeros() {
+
+    Collections.shuffle(numeros);
+}
 }
