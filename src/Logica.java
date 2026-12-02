@@ -10,7 +10,12 @@ public class Logica {
     public int avanzarSecuencia(int numeroEsperado) {
         return numeroEsperado +1;
     }
-    
+
+    //cuando el jugador seleccione el numero 16, avanzarSecuencia devuelve 17, y verificarVictoria devuelve true. si aun no ha pulsado todos no se usa verificarVictoria.
+    public boolean verificarVictoria(int numeroEsperado, int total) {
+        return numeroEsperado > total;
+    }
+
 
 
 
