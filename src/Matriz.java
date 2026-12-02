@@ -11,6 +11,16 @@ public class Matriz {
     int totalCuadros = TOTAL_FILAS * TOTAL_COLUMNAS;
 
     ArrayList<Integer> numeros = new ArrayList<>();
+    // Medidas y posiciones de los cuadros.
+int ANCHO = 120;
+int ALTO = 120;
+int offsetX = 52;
+int offsetY = 100;
+int radio = 15;
+int separacion = 5;
+
+// Lista donde guardo los cuadros.
+ArrayList<HashMap<String, Integer>> quadList = new ArrayList<>();
 
     public void crearNumeros() {
 
@@ -28,5 +38,45 @@ public class Matriz {
 public void mezclarNumeros() {
 
     Collections.shuffle(numeros);
+}
+public void crearCuadrados() {
+
+    // Limpio la lista de cuadros.
+    quadList.clear();
+
+    int i = 0;
+    int contador = 0;
+
+    // Recorro las filas.
+    while (i < TOTAL_FILAS) {
+
+        int j = 0;
+
+        // Recorro las columnas.
+        while (j < TOTAL_COLUMNAS) {
+
+            // Calculo las posiciones.
+            int x = offsetX + j * (ANCHO + separacion);
+            int y = offsetY + i * (ALTO + separacion);
+
+            // Creo un HashMap para cada cuadro.
+            HashMap<String, Integer> cuadro = new HashMap<>();
+
+            cuadro.put("x", x);
+            cuadro.put("y", y);
+            cuadro.put("ancho", ANCHO);
+            cuadro.put("alto", ALTO);
+            cuadro.put("radio", radio);
+            cuadro.put("numero", numeros.get(contador));
+
+            // Agrego el cuadro a la lista.
+            quadList.add(cuadro);
+
+            contador++;
+            j++;
+        }
+
+        i++;
+    }
 }
 }
