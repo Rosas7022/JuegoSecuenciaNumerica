@@ -33,4 +33,9 @@ public void draw() {
 
     matriz.mostrarNumeros();
 }
+// Reinicio el juego para comenzar otra partida.
+public void reiniciarJuego() {
+
+    matriz.reiniciarMatriz();
+}
 }
