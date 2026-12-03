@@ -85,4 +85,40 @@ public void crearCuadrados() {
         i++;
     }
 }
+public void dibujarCuadrados(Interfaz interfaz, int esperado,
+                             int mouseX, int mouseY) {
+
+    int i = 0;
+
+    while (i < quadList.size()) {
+
+        HashMap<String, Integer> cuadro = quadList.get(i);
+
+        // Recupero las caracteristicas del cuadro.
+        int x = cuadro.get("x");
+        int y = cuadro.get("y");
+        int ancho = cuadro.get("ancho");
+        int alto = cuadro.get("alto");
+        int radio = cuadro.get("radio");
+        int numero = cuadro.get("numero");
+
+        // Compruebo si el numero ya fue acertado.
+        boolean seleccionado = numero < esperado;
+
+        // Compruebo si el cursor esta dentro.
+        boolean hover = mouseX >= x && mouseX < x + ancho
+                     && mouseY >= y && mouseY < y + alto;
+
+        // Obtengo el color desde el modulo de interfaz.
+        int colorCuadro = interfaz.obtenerColorCuadro(
+                seleccionado, hover);
+
+        // Dibujo el cuadro en Processing.
+        app.fill(colorCuadro);
+        app.stroke(0);
+        app.rect(x, y, ancho, alto, radio);
+
+        i++;
+    }
+}
 }
