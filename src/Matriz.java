@@ -121,4 +121,30 @@ public void dibujarCuadrados(Interfaz interfaz, int esperado,
         i++;
     }
 }
+public void mostrarNumeros() {
+
+    int i = 0;
+
+    while (i < quadList.size()) {
+
+        HashMap<String, Integer> cuadro = quadList.get(i);
+
+        // Recupero las posiciones y el numero.
+        int x = cuadro.get("x");
+        int y = cuadro.get("y");
+        int ancho = cuadro.get("ancho");
+        int alto = cuadro.get("alto");
+        int numero = cuadro.get("numero");
+
+        // Configuro el texto.
+        app.fill(0);
+        app.textSize(20);
+        app.textAlign(PApplet.CENTER, PApplet.CENTER);
+
+        // Muestro el numero en el centro del cuadro.
+        app.text(numero, x + ancho / 2f, y + alto / 2f);
+
+        i++;
+    }
+}
 }
