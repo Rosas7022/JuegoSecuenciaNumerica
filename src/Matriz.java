@@ -156,4 +156,9 @@ public void reiniciarMatriz() {
 
     crearCuadrados();
 }
+// Regreso la lista de cuadros para que Logica pueda consultarla.
+public ArrayList<HashMap<String, Integer>> getCuadros() {
+
+    return quadList;
+}
 }
