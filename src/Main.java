@@ -9,8 +9,21 @@ public class Main extends PApplet {
         PApplet.main(Main.class.getName());
     }
 
+    // Configuro las dimensiones de la ventana.
     public void settings() {
 
         size(600, 700);
+    }
+
+    // Inicializo mi modulo de la matriz.
+    public void setup() {
+
+        matriz = new Matriz(this);
+
+        matriz.crearNumeros();
+
+        matriz.mezclarNumeros();
+
+        matriz.crearCuadrados();
     }
 }
