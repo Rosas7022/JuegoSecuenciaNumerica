@@ -26,4 +26,11 @@ public class Main extends PApplet {
 
         matriz.crearCuadrados();
     }
+    // Dibujo los elementos del juego.
+public void draw() {
+
+    background(127, 199, 199);
+
+    matriz.mostrarNumeros();
+}
 }
