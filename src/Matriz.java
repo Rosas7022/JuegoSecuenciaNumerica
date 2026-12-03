@@ -147,4 +147,13 @@ public void mostrarNumeros() {
         i++;
     }
 }
+// Reinicio la matriz para comenzar otra partida.
+public void reiniciarMatriz() {
+
+    crearNumeros();
+
+    mezclarNumeros();
+
+    crearCuadrados();
+}
 }
