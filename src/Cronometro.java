@@ -1,48 +1,46 @@
+
 import processing.core.PApplet;
 
 public class Cronometro {
 
-    private PApplet app;
     private int inicio;
     private int transcurrido;
     private boolean activo;
     private int record = -1;
 
-    // Constructor
-    public Cronometro(PApplet app) {
-        this.app = app;
-    }
-
     // Iniciar el cronometro
-    public void iniciarTiempo() {
-        inicio = app.millis();
+    public void iniciarTiempo(int tiempoActual) {
+        inicio = tiempoActual;
         transcurrido = 0;
         activo = true;
     }
 
     // Actualizar el tiempo
-    public void actualizarTiempo() {
+    public int actualizarTiempo(int tiempoActual) {
         if (activo) {
-            transcurrido = app.millis() - inicio;
+            transcurrido = tiempoActual - inicio;
         }
+
+        return transcurrido;
     }
 
     // Detener el cronometro
-    public void detenerTiempo() {
-        actualizarTiempo();
+    public void detenerTiempo(int tiempoActual) {
+        actualizarTiempo(tiempoActual);
         activo = false;
     }
 
     // Registrar el mejor tiempo
-    public void registrarRecord() {
+    public int registrarRecord() {
         if (record == -1 || transcurrido < record) {
             record = transcurrido;
         }
+
+        return record;
     }
 
     // Reiniciar el cronometro
     public void reiniciarTiempo() {
-        inicio = 0;
         transcurrido = 0;
         activo = false;
     }
