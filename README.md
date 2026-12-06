@@ -109,3 +109,14 @@ Se realizaron pruebas manuales para comprobar:
 ## Estado del proyecto
 
 Desarrollo e integración finalizados.
+
+## Capturas del juego
+
+### Inicio de la partida
+![Inicio](Capturas/inicio%20juego.png)
+
+### Desarrollo de la partida
+![Jugando](Capturas/durante%20el%20juego.png)
+
+### Victoria
+![Victoria](Capturas/ganador.png)
