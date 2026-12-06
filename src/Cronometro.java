@@ -1,6 +1,3 @@
-
-import processing.core.PApplet;
-
 public class Cronometro {
 
     private int inicio;
