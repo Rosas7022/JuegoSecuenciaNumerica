@@ -19,18 +19,39 @@ public class Interfaz {
 
         app.text("JUEGO DE SECUENCIA NUMERICA", 300, 25);
     }
+
     // Muestro las instrucciones y el numero que sigue.
-public void mostrarInstrucciones(int esperado) {
+    public void mostrarInstrucciones(int esperado) {
 
-    app.fill(0);
-    app.textSize(16);
-    app.textAlign(PApplet.CENTER, PApplet.CENTER);
+        app.fill(0);
+        app.textSize(16);
+        app.textAlign(PApplet.CENTER, PApplet.CENTER);
 
-    app.text("Selecciona los numeros en orden ascendente", 300, 50);
+        app.text("Selecciona los numeros en orden ascendente", 300, 50);
 
-    if (esperado <= 16) {
+        if (esperado <= 16) {
 
-        app.text("Siguiente numero: " + esperado, 300, 75);
+            app.text("Siguiente numero: " + esperado, 300, 75);
+        }
     }
-}
+
+    // Determino el color dependiendo del estado del cuadro.
+    public int obtenerColorCuadro(boolean seleccionado, boolean hover) {
+
+        if (seleccionado) {
+
+            // Verde si el numero fue seleccionado correctamente.
+            return app.color(138, 255, 169);
+
+        } else if (hover) {
+
+            // Turquesa mientras el cursor este encima.
+            return app.color(97, 255, 210);
+
+        } else {
+
+            // Blanco si el cuadro no esta seleccionado.
+            return app.color(255, 250, 250);
+        }
+    }
 }
