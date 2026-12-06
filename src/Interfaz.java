@@ -36,12 +36,19 @@ public class Interfaz {
     }
 
     // Determino el color dependiendo del estado del cuadro.
-    public int obtenerColorCuadro(boolean seleccionado, boolean hover) {
+    public int obtenerColorCuadro(boolean seleccionado,
+            boolean hover,
+            boolean error) {
 
         if (seleccionado) {
 
-            // Verde si el numero fue seleccionado correctamente.
+            // Verde si el numero fue acertado.
             return app.color(138, 255, 169);
+
+        } else if (error) {
+
+            // Rojo si el numero fue seleccionado incorrectamente.
+            return app.color(255, 99, 99);
 
         } else if (hover) {
 
@@ -50,52 +57,55 @@ public class Interfaz {
 
         } else {
 
-            // Blanco si el cuadro no esta seleccionado.
+            // Blanco si no ha sido seleccionado.
             return app.color(255, 250, 250);
         }
     }
+
     // Muestro el mensaje de victoria y el tiempo final.
-public void mostrarVictoria(int tiempoFinal) {
+    public void mostrarVictoria(int tiempoFinal) {
 
-    // Convierto los milisegundos a segundos.
-    float segundos = tiempoFinal / 1000.0f;
+        // Convierto los milisegundos a segundos.
+        float segundos = tiempoFinal / 1000.0f;
 
-    app.fill(0);
-    app.textSize(20);
-    app.textAlign(PApplet.CENTER, PApplet.CENTER);
+        app.fill(0);
+        app.textSize(20);
+        app.textAlign(PApplet.CENTER, PApplet.CENTER);
 
-    app.text("Felicidades, ganaste!", 300, 610);
+        app.text("Felicidades, ganaste!", 300, 610);
 
-    app.text("Tiempo final: " + segundos + " segundos", 300, 630);
-}
-// Dibujo el boton para reiniciar el juego.
-public void dibujarBotonReinicio() {
+        app.text("Tiempo final: " + segundos + " segundos", 300, 630);
+    }
 
-    // Establezco el color del boton.
-    app.fill(38, 59, 64);
-    app.stroke(0);
+    // Dibujo el boton para reiniciar el juego.
+    public void dibujarBotonReinicio() {
 
-    // Dibujo el rectangulo del boton.
-    app.rect(230, 645, 140, 35, 10);
+        // Establezco el color del boton.
+        app.fill(38, 59, 64);
+        app.stroke(0);
 
-    // Configuro el texto del boton.
-    app.fill(255);
-    app.textSize(16);
-    app.textAlign(PApplet.CENTER, PApplet.CENTER);
+        // Dibujo el rectangulo del boton.
+        app.rect(230, 645, 140, 35, 10);
 
-    // Muestro el texto en el centro del boton.
-    app.text("REINICIAR", 300, 662.5f);
-}
-// Compruebo si el jugador hizo clic dentro del boton.
-public boolean detectarBotonReinicio(int mouseX, int mouseY) {
+        // Configuro el texto del boton.
+        app.fill(255);
+        app.textSize(16);
+        app.textAlign(PApplet.CENTER, PApplet.CENTER);
 
-    // Compruebo los limites horizontales.
-    boolean dentroX = mouseX >= 230 && mouseX < 370;
+        // Muestro el texto en el centro del boton.
+        app.text("REINICIAR", 300, 662.5f);
+    }
 
-    // Compruebo los limites verticales.
-    boolean dentroY = mouseY >= 645 && mouseY < 680;
+    // Compruebo si el jugador hizo clic dentro del boton.
+    public boolean detectarBotonReinicio(int mouseX, int mouseY) {
 
-    // Regreso true si ambas condiciones se cumplen.
-    return dentroX && dentroY;
-}
+        // Compruebo los limites horizontales.
+        boolean dentroX = mouseX >= 230 && mouseX < 370;
+
+        // Compruebo los limites verticales.
+        boolean dentroY = mouseY >= 645 && mouseY < 680;
+
+        // Regreso true si ambas condiciones se cumplen.
+        return dentroX && dentroY;
+    }
 }

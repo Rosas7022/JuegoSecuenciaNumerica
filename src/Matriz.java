@@ -112,9 +112,12 @@ public class Matriz {
             boolean hover = mouseX >= x && mouseX < x + ancho
                     && mouseY >= y && mouseY < y + alto;
 
+            // Compruebo si el cuadro fue seleccionado incorrectamente.
+            boolean error = cuadro.getOrDefault("error", 0) == 1;
+
             // Obtengo el color desde el modulo de interfaz.
             int colorCuadro = interfaz.obtenerColorCuadro(
-                    seleccionado, hover);
+                    seleccionado, hover, error);
 
             // Dibujo el cuadro en Processing.
             app.fill(colorCuadro);
