@@ -84,6 +84,13 @@ public class Main extends PApplet {
 
     // Detecto cuando el jugador selecciona un cuadro.
     public void mousePressed() {
+        // Compruebo si presione el boton de reinicio.
+        if (interfaz.detectarBotonReinicio(mouseX, mouseY)) {
+
+            reiniciarJuego();
+
+            return;
+        }
 
         // Evito que el jugador siga seleccionando despues de ganar.
         if (ganado) {
@@ -115,8 +122,24 @@ public class Main extends PApplet {
     }
 
     // Reinicio el juego.
+    // Reinicio todos los elementos de la partida.
     public void reiniciarJuego() {
 
+        // Revuelvo nuevamente los numeros.
         matriz.reiniciarMatriz();
+
+        // Regreso al numero 1.
+        numeroEsperado = logica.reiniciarLogica();
+
+        // Reinicio el cronometro.
+        cronometro.reiniciarTiempo();
+
+        tiempo = 0;
+
+        // Permito jugar nuevamente.
+        ganado = false;
+
+        // Inicio el cronometro.
+        cronometro.iniciarTiempo(millis());
     }
 }
