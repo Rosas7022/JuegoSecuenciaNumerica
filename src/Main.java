@@ -46,41 +46,73 @@ public class Main extends PApplet {
     // Dibujo los elementos del juego.
     public void draw() {
 
-    background(127, 199, 199);
+        background(127, 199, 199);
 
-    // Actualizo el cronometro.
-    tiempo = cronometro.actualizarTiempo(millis());
+        // Actualizo el cronometro.
+        tiempo = cronometro.actualizarTiempo(millis());
 
-    // Muestro el titulo y las instrucciones.
-    interfaz.mostrarTitulo();
-    interfaz.mostrarInstrucciones(numeroEsperado);
+        // Muestro el titulo y las instrucciones.
+        interfaz.mostrarTitulo();
+        interfaz.mostrarInstrucciones(numeroEsperado);
 
-    // Dibujo los cuadros y sus colores.
-    matriz.dibujarCuadrados(interfaz, numeroEsperado, mouseX, mouseY);
+        // Dibujo los cuadros y sus colores.
+        matriz.dibujarCuadrados(interfaz, numeroEsperado, mouseX, mouseY);
 
-    // Muestro los numeros.
-    matriz.mostrarNumeros();
+        // Muestro los numeros.
+        matriz.mostrarNumeros();
 
-    // Muestro el tiempo.
-    fill(0);
-    textSize(16);
-    textAlign(CENTER, CENTER);
+        // Muestro el tiempo.
+        fill(0);
+        textSize(16);
+        textAlign(CENTER, CENTER);
 
-    if (!ganado) {
-        text("Tiempo: " + tiempo / 1000.0f + " segundos", 300, 610);
-    } else {
-        interfaz.mostrarVictoria(tiempo);
+        if (!ganado) {
+            text("Tiempo: " + tiempo / 1000.0f + " segundos", 300, 610);
+        } else {
+            interfaz.mostrarVictoria(tiempo);
+        }
+
+        // Muestro el record.
+        if (mejorTiempo != -1) {
+            textSize(14);
+            text("Record: " + mejorTiempo / 1000.0f + " segundos", 300, 690);
+        }
+
+        // Dibujo el boton.
+        interfaz.dibujarBotonReinicio();
     }
 
-    // Muestro el record.
-    if (mejorTiempo != -1) {
-        textSize(14);
-        text("Record: " + mejorTiempo / 1000.0f + " segundos", 300, 690);
-    }
+    // Detecto cuando el jugador selecciona un cuadro.
+    public void mousePressed() {
 
-    // Dibujo el boton.
-    interfaz.dibujarBotonReinicio();
-}
+        // Evito que el jugador siga seleccionando despues de ganar.
+        if (ganado) {
+            return;
+        }
+
+        // Detecto el numero seleccionado.
+        int numeroSeleccionado = logica.detectarClick(
+                mouseX, mouseY, matriz.getCuadros());
+
+        // Compruebo si selecciono el numero correcto.
+        if (logica.validarNumero(numeroSeleccionado, numeroEsperado)) {
+
+            // Avanzo al siguiente numero.
+            numeroEsperado = logica.avanzarSecuencia(numeroEsperado);
+
+            // Compruebo si el jugador gano.
+            if (logica.verificarVictoria(numeroEsperado, matriz.totalCuadros)) {
+
+                ganado = true;
+
+                cronometro.detenerTiempo(millis());
+
+                tiempo = cronometro.actualizarTiempo(millis());
+
+                mejorTiempo = cronometro.registrarRecord();
+            }
+        }
+    }
 
     // Reinicio el juego.
     public void reiniciarJuego() {
