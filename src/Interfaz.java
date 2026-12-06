@@ -68,4 +68,22 @@ public void mostrarVictoria(int tiempoFinal) {
 
     app.text("Tiempo final: " + segundos + " segundos", 300, 630);
 }
+// Dibujo el boton para reiniciar el juego.
+public void dibujarBotonReinicio() {
+
+    // Establezco el color del boton.
+    app.fill(38, 59, 64);
+    app.stroke(0);
+
+    // Dibujo el rectangulo del boton.
+    app.rect(230, 645, 140, 35, 10);
+
+    // Configuro el texto del boton.
+    app.fill(255);
+    app.textSize(16);
+    app.textAlign(PApplet.CENTER, PApplet.CENTER);
+
+    // Muestro el texto en el centro del boton.
+    app.text("REINICIAR", 300, 662.5f);
+}
 }
