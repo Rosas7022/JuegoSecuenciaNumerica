@@ -63,8 +63,8 @@ El objetivo del juego es seleccionar los números del 1 al 16 en orden ascendent
 | Integrante | Responsabilidad |
 |---|---|
 | Alfredo Rosas Morales | Matriz, interfaz gráfica e integración del proyecto. |
-| Mario | Lógica y validación de la secuencia numérica. |
-| Carlos | Cronómetro y registro del mejor tiempo. |
+| Perez Hernandez Mario Alberto | Lógica y validación de la secuencia numérica. |
+| Nuñez Perez Carlos Adonai| Cronómetro y registro del mejor tiempo. |
 
 ## Control de versiones
 
