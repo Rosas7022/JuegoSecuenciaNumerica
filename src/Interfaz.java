@@ -54,4 +54,18 @@ public class Interfaz {
             return app.color(255, 250, 250);
         }
     }
+    // Muestro el mensaje de victoria y el tiempo final.
+public void mostrarVictoria(int tiempoFinal) {
+
+    // Convierto los milisegundos a segundos.
+    float segundos = tiempoFinal / 1000.0f;
+
+    app.fill(0);
+    app.textSize(20);
+    app.textAlign(PApplet.CENTER, PApplet.CENTER);
+
+    app.text("Felicidades, ganaste!", 300, 610);
+
+    app.text("Tiempo final: " + segundos + " segundos", 300, 630);
+}
 }
