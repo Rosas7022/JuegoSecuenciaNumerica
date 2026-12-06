@@ -46,10 +46,41 @@ public class Main extends PApplet {
     // Dibujo los elementos del juego.
     public void draw() {
 
-        background(127, 199, 199);
+    background(127, 199, 199);
 
-        matriz.mostrarNumeros();
+    // Actualizo el cronometro.
+    tiempo = cronometro.actualizarTiempo(millis());
+
+    // Muestro el titulo y las instrucciones.
+    interfaz.mostrarTitulo();
+    interfaz.mostrarInstrucciones(numeroEsperado);
+
+    // Dibujo los cuadros y sus colores.
+    matriz.dibujarCuadrados(interfaz, numeroEsperado, mouseX, mouseY);
+
+    // Muestro los numeros.
+    matriz.mostrarNumeros();
+
+    // Muestro el tiempo.
+    fill(0);
+    textSize(16);
+    textAlign(CENTER, CENTER);
+
+    if (!ganado) {
+        text("Tiempo: " + tiempo / 1000.0f + " segundos", 300, 610);
+    } else {
+        interfaz.mostrarVictoria(tiempo);
     }
+
+    // Muestro el record.
+    if (mejorTiempo != -1) {
+        textSize(14);
+        text("Record: " + mejorTiempo / 1000.0f + " segundos", 300, 690);
+    }
+
+    // Dibujo el boton.
+    interfaz.dibujarBotonReinicio();
+}
 
     // Reinicio el juego.
     public void reiniciarJuego() {
