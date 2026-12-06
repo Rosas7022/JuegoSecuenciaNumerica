@@ -86,4 +86,16 @@ public void dibujarBotonReinicio() {
     // Muestro el texto en el centro del boton.
     app.text("REINICIAR", 300, 662.5f);
 }
+// Compruebo si el jugador hizo clic dentro del boton.
+public boolean detectarBotonReinicio(int mouseX, int mouseY) {
+
+    // Compruebo los limites horizontales.
+    boolean dentroX = mouseX >= 230 && mouseX < 370;
+
+    // Compruebo los limites verticales.
+    boolean dentroY = mouseY >= 645 && mouseY < 680;
+
+    // Regreso true si ambas condiciones se cumplen.
+    return dentroX && dentroY;
+}
 }
