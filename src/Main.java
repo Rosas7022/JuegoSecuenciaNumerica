@@ -83,16 +83,17 @@ public class Main extends PApplet {
     }
 
     // Detecto cuando el jugador selecciona un cuadro.
+    // Detecto cuando el jugador selecciona un cuadro.
     public void mousePressed() {
+
         // Compruebo si presione el boton de reinicio.
         if (interfaz.detectarBotonReinicio(mouseX, mouseY)) {
 
             reiniciarJuego();
-
             return;
         }
 
-        // Evito que el jugador siga seleccionando despues de ganar.
+        // Evito continuar jugando despues de ganar.
         if (ganado) {
             return;
         }
@@ -101,10 +102,9 @@ public class Main extends PApplet {
         int numeroSeleccionado = logica.detectarClick(
                 mouseX, mouseY, matriz.getCuadros());
 
-        // Compruebo si selecciono el numero correcto.
+        // Compruebo si el numero es correcto.
         if (logica.validarNumero(numeroSeleccionado, numeroEsperado)) {
 
-            // Avanzo al siguiente numero.
             numeroEsperado = logica.avanzarSecuencia(numeroEsperado);
 
             // Compruebo si el jugador gano.
@@ -118,6 +118,11 @@ public class Main extends PApplet {
 
                 mejorTiempo = cronometro.registrarRecord();
             }
+
+        } else if (numeroSeleccionado > numeroEsperado) {
+
+            // Marco de rojo el numero incorrecto.
+            matriz.marcarError(numeroSeleccionado);
         }
     }
 
